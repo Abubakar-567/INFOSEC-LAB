@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipher Security Studio | InfoSec Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-shield">🔐</div>
+      <h2>INFOSEC LAB</h2>
+      <p>Classical Cryptography</p>
+    </div>
+
+    <div class="side-line"></div>
+
+    <nav>
+      <button class="nav-btn active" data-module="dashboard">⌂ Dashboard</button>
+      <p class="nav-heading">CIPHER MODULES</p>
+      <button class="nav-btn" data-module="hill">▦ Hill Cipher</button>
+      <button class="nav-btn" data-module="playfair">▤ Playfair Cipher</button>
+      <button class="nav-btn" data-module="rail">≋ Rail Fence Cipher</button>
+    </nav>
+
+    <div class="student-card">
+      <div class="avatar">A</div>
+      <div>
+        <h3>Abubakar</h3>
+        <p>Roll No: 25021598-112</p>
+      </div>
+    </div>
+    <div class="sidebar-bottom">SECURE • ENCRYPT • LEARN</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Cipher <span>Security Studio</span></h1>
+        <p>Explore Encryption and Decryption Techniques</p>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span> Security Lab
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="module active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="project-tag">INFORMATION SECURITY PROJECT</span>
+          <h2>Welcome to Cipher<br><span>Security Studio</span></h2>
+          <p>Learn • Encrypt • Decrypt • Understand Security</p>
+        </div>
+        <div class="hero-art">
+          <div class="big-shield">🛡️</div>
+          <div class="binary">
+            010101 101001 010110<br>
+            101010 010101 110010<br>
+            001101 101010 010101
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div class="cube">◆</div>
+        <h2>Select Your Cipher</h2>
+        <div class="heading-line"></div>
+        <p>Choose a module to explore its functionality</p>
+      </div>
+
+      <div class="cipher-grid">
+        <article class="cipher-card hill-card">
+          <div class="cipher-icon matrix-icon">
+            <span>3</span><span>3</span><span>2</span><span>5</span>
+          </div>
+          <h3>Hill Cipher</h3>
+          <p>Matrix-based encryption using mathematical transformations.</p>
+          <button class="open-btn" data-module="hill">Open Module →</button>
+        </article>
+
+        <article class="cipher-card playfair-card">
+          <div class="cipher-icon letter-icon">
+            <span>MONAR</span><span>CHYBD</span>
+            <span>EFGIK</span><span>LPQST</span><span>UVWXZ</span>
+          </div>
+          <h3>Playfair Cipher</h3>
+          <p>Letter-pair encryption using a 5 × 5 keyword matrix.</p>
+          <button class="open-btn" data-module="playfair">Open Module →</button>
+        </article>
+
+        <article class="cipher-card rail-card">
+          <div class="cipher-icon rail-icon">〽</div>
+          <h3>Rail Fence Cipher</h3>
+          <p>Transposition encryption using a zigzag rail pattern.</p>
+          <button class="open-btn" data-module="rail">Open Module →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- HILL CIPHER -->
+    <section id="hill" class="module">
+      <div class="module-header hill-heading">
+        <span class="module-tag">MODULE 01</span>
+        <h2>Hill Cipher</h2>
+        <p>Matrix-based symmetric encryption using modular arithmetic.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="tool-card">
+          <h3>Encryption Workspace</h3>
+          <p>Choose matrix size and enter your message.</p>
+
+          <label for="hillMessage">Plain Text / Cipher Text</label>
+          <textarea id="hillMessage" placeholder="Enter your message here..."></textarea>
+
+          <label for="hillSize">Select Matrix Size</label>
+          <select id="hillSize">
+            <option value="2">2 × 2 Matrix</option>
+            <option value="3">3 × 3 Matrix</option>
+          </select>
+
+          <label>Key Matrix</label>
+          <div id="hillKeyGrid" class="hill-key-grid"></div>
+
+          <div class="button-row">
+            <button class="action-btn hill-action" id="hillEncrypt">Encrypt</button>
+            <button class="action-btn outline-btn" id="hillDecrypt">Decrypt</button>
+            <button class="action-btn clear-btn" id="hillClear">Clear</button>
+          </div>
+
+          <div class="result-box">
+            <label>Output Result</label>
+            <div id="hillResult" class="result-text">Your result will appear here...</div>
+          </div>
+          <p id="hillStatus" class="status-message"></p>
+        </div>
+
+        <aside class="info-card hill-info">
+          <h3>About Hill Cipher</h3>
+          <p>Hill Cipher encrypts blocks of letters by multiplying a plaintext vector by a square key matrix modulo 26.</p>
+          <div class="info-divider"></div>
+          <h4>Matrix Information</h4>
+          <p id="hillMatrixInfo">Selected matrix: 2 × 2</p>
+          <div class="info-divider"></div>
+          <h4>Important Notes</h4>
+          <ul>
+            <li>Supports 2 × 2 and 3 × 3 key matrices.</li>
+            <li>A = 0, B = 1, …, Z = 25.</li>
+            <li>The determinant must have a modular inverse modulo 26.</li>
+            <li>Encryption pads the final block with X when needed.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="study-section">
+        <div class="study-title">
+          <span>SECURITY RESEARCH</span>
+          <h2>Hill Cipher — Complete Study</h2>
+          <p>Algorithm, weaknesses, attacks, countermeasures and applications.</p>
+        </div>
+
+        <div class="study-grid">
+          <article class="study-card">
+            <span class="study-number">01</span>
+            <h3>How the Algorithm Works</h3>
+            <ol>
+              <li>Convert letters A–Z into numbers 0–25.</li>
+              <li>Choose an invertible square key matrix.</li>
+              <li>Divide plaintext into blocks matching the matrix size.</li>
+              <li>Multiply the key matrix by each plaintext column vector.</li>
+              <li>Apply modulo 26 to each result.</li>
+              <li>Convert the numbers back into letters.</li>
+            </ol>
+            <p class="formula">Encryption: C = K × P (mod 26)</p>
+            <p class="formula">Decryption: P = K⁻¹ × C (mod 26)</p>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">02</span>
+            <h3>Limitations & Drawbacks</h3>
+            <ul>
+              <li>Not secure against modern cryptanalysis.</li>
+              <li>It is a linear cipher and preserves exploitable relationships.</li>
+              <li>Known plaintext can reveal the key matrix.</li>
+              <li>The key matrix must be invertible modulo 26.</li>
+              <li>Padding may add extra letters.</li>
+              <li>It provides no authentication or integrity.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">03</span>
+            <h3>Possible Attacks</h3>
+            <ul>
+              <li><b>Known-plaintext:</b> Matching plaintext and ciphertext blocks can be used to solve for the key.</li>
+              <li><b>Chosen-plaintext:</b> Carefully selected inputs can expose the linear transformation.</li>
+              <li><b>Brute force:</b> An attacker can search possible key matrices, especially for small sizes.</li>
+              <li><b>Statistical analysis:</b> Patterns and language properties may provide clues.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">04</span>
+            <h3>Countermeasures</h3>
+            <ul>
+              <li>Do not use Hill Cipher to protect sensitive modern data.</li>
+              <li>Use authenticated encryption such as AES-GCM in real systems.</li>
+              <li>Use secure random key generation and key management.</li>
+              <li>Use unique nonces as required by the selected encryption mode.</li>
+              <li>Protect integrity and authenticate communicating parties.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">05</span>
+            <h3>Real-Life Applications</h3>
+            <ul>
+              <li>Teaching matrix multiplication in cryptography.</li>
+              <li>Learning modular arithmetic.</li>
+              <li>Demonstrating classical encryption concepts.</li>
+              <li>Historical study of manual cryptographic methods.</li>
+              <li>Educational cryptography software and lab demonstrations.</li>
+            </ul>
+            <p class="study-note">Hill Cipher is educational and historical; it is not suitable for current real-world data protection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYFAIR CIPHER -->
+    <section id="playfair" class="module">
+      <div class="module-header playfair-heading">
+        <span class="module-tag">MODULE 02</span>
+        <h2>Playfair Cipher</h2>
+        <p>Encrypting text in pairs using a 5 × 5 letter matrix.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="tool-card">
+          <h3>Encryption Workspace</h3>
+          <p>Enter your text and keyword to process letter pairs.</p>
+
+          <label for="playfairMessage">Plain Text / Cipher Text</label>
+          <textarea id="playfairMessage" placeholder="Enter your message here..."></textarea>
+
+          <label for="playfairKey">Secret Keyword</label>
+          <input id="playfairKey" type="text" value="MONARCHY" placeholder="Enter keyword">
+
+          <div class="button-row">
+            <button class="action-btn playfair-action" id="playfairEncrypt">Encrypt</button>
+            <button class="action-btn outline-btn" id="playfairDecrypt">Decrypt</button>
+            <button class="action-btn clear-btn" id="playfairClear">Clear</button>
+          </div>
+
+          <div class="result-box">
+            <label>Output Result</label>
+            <div id="playfairResult" class="result-text">Your result will appear here...</div>
+          </div>
+          <p id="playfairStatus" class="status-message"></p>
+        </div>
+
+        <aside class="info-card playfair-info">
+          <h3>5 × 5 Key Matrix</h3>
+          <p>Generated automatically from your keyword.</p>
+          <div id="playfairMatrix" class="playfair-matrix"></div>
+          <div class="info-divider"></div>
+          <h4>Encryption Rules</h4>
+          <ul>
+            <li>Same row: move right for encryption.</li>
+            <li>Same column: move down for encryption.</li>
+            <li>Rectangle: exchange columns.</li>
+            <li>I and J share one position.</li>
+            <li>Repeated pair letters are separated with X.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="study-section">
+        <div class="study-title">
+          <span>SECURITY RESEARCH</span>
+          <h2>Playfair Cipher — Complete Study</h2>
+          <p>Understand its algorithm, attacks and security limitations.</p>
+        </div>
+
+        <div class="study-grid">
+          <article class="study-card">
+            <span class="study-number">01</span>
+            <h3>How the Algorithm Works</h3>
+            <ol>
+              <li>Select a keyword and remove repeated letters.</li>
+              <li>Create a 5 × 5 matrix using the keyword and remaining alphabet.</li>
+              <li>Combine I and J into one cell.</li>
+              <li>Split plaintext into pairs of letters.</li>
+              <li>Insert X between repeated letters and pad a final single letter.</li>
+              <li>Encrypt pairs using row, column and rectangle rules.</li>
+            </ol>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">02</span>
+            <h3>Limitations & Drawbacks</h3>
+            <ul>
+              <li>Not secure against modern cryptanalysis.</li>
+              <li>Digraph frequencies and language patterns remain exploitable.</li>
+              <li>I and J cannot be distinguished.</li>
+              <li>Padding characters can make decryption ambiguous.</li>
+              <li>It provides no authentication or integrity.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">03</span>
+            <h3>Possible Attacks</h3>
+            <ul>
+              <li><b>Digraph frequency analysis:</b> Studies repeated ciphertext letter pairs.</li>
+              <li><b>Known-plaintext:</b> Uses known plaintext and ciphertext pairs to infer the key square.</li>
+              <li><b>Chosen-plaintext:</b> Selected messages can expose relationships in the square.</li>
+              <li><b>Brute force:</b> Searches possible keyword or square arrangements.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">04</span>
+            <h3>Countermeasures</h3>
+            <ul>
+              <li>Do not rely on Playfair for modern security.</li>
+              <li>Use authenticated encryption such as AES-GCM for real data.</li>
+              <li>Protect keys from unauthorized access.</li>
+              <li>Use secure key management and authentication.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">05</span>
+            <h3>Real-Life Applications</h3>
+            <ul>
+              <li>Historical military and wartime communications.</li>
+              <li>Teaching digraph substitution.</li>
+              <li>Classical cryptography demonstrations.</li>
+              <li>Cryptography education and academic projects.</li>
+            </ul>
+            <p class="study-note">Playfair is a historical cipher, not a modern secure communication method.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAIL FENCE CIPHER -->
+    <section id="rail" class="module">
+      <div class="module-header rail-heading">
+        <span class="module-tag">MODULE 03</span>
+        <h2>Rail Fence Cipher</h2>
+        <p>Transposition encryption using a zigzag pattern.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="tool-card">
+          <h3>Encryption Workspace</h3>
+          <p>Enter a message and choose the number of rails.</p>
+
+          <label for="railMessage">Plain Text / Cipher Text</label>
+          <textarea id="railMessage" placeholder="Enter your message here..."></textarea>
+
+          <label for="railCount">Number of Rails</label>
+          <input id="railCount" type="number" min="2" max="20" value="3">
+
+          <div class="button-row">
+            <button class="action-btn rail-action" id="railEncrypt">Encrypt</button>
+            <button class="action-btn outline-btn" id="railDecrypt">Decrypt</button>
+            <button class="action-btn clear-btn" id="railClear">Clear</button>
+          </div>
+
+          <div class="result-box">
+            <label>Output Result</label>
+            <div id="railResult" class="result-text">Your result will appear here...</div>
+          </div>
+          <p id="railStatus" class="status-message"></p>
+        </div>
+
+        <aside class="info-card rail-info">
+          <h3>How Rail Fence Works</h3>
+          <p>Text is written diagonally across rails and then read row by row.</p>
+          <div class="zigzag-demo">
+            <div>W&nbsp;&nbsp;&nbsp;&nbsp;E&nbsp;&nbsp;&nbsp;&nbsp;C</div>
+            <div>&nbsp;&nbsp;A&nbsp;&nbsp;R&nbsp;&nbsp;D&nbsp;&nbsp;S</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;E&nbsp;&nbsp;&nbsp;&nbsp;O</div>
+          </div>
+          <div class="info-divider"></div>
+          <h4>Key Information</h4>
+          <ul>
+            <li>Uses a number of rails.</li>
+            <li>Arranges characters in a zigzag pattern.</li>
+            <li>Reads each rail to produce ciphertext.</li>
+            <li>Decryption reconstructs the zigzag path.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="study-section">
+        <div class="study-title">
+          <span>SECURITY RESEARCH</span>
+          <h2>Rail Fence Cipher — Complete Study</h2>
+          <p>Study transposition, cryptanalysis and practical limitations.</p>
+        </div>
+
+        <div class="study-grid">
+          <article class="study-card">
+            <span class="study-number">01</span>
+            <h3>How the Algorithm Works</h3>
+            <ol>
+              <li>Choose the number of rails.</li>
+              <li>Write the message diagonally in a zigzag pattern.</li>
+              <li>Continue moving down and up between rails.</li>
+              <li>Read each rail from left to right.</li>
+              <li>Combine rows to produce ciphertext.</li>
+              <li>For decryption, reconstruct the zigzag pattern.</li>
+            </ol>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">02</span>
+            <h3>Limitations & Drawbacks</h3>
+            <ul>
+              <li>Letters are rearranged, not substituted.</li>
+              <li>Letter frequencies remain unchanged.</li>
+              <li>Short messages are easier to analyze.</li>
+              <li>Small rail counts provide limited security.</li>
+              <li>It provides no authentication or integrity.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">03</span>
+            <h3>Possible Attacks</h3>
+            <ul>
+              <li><b>Brute force:</b> Try possible rail counts.</li>
+              <li><b>Frequency analysis:</b> Character frequencies remain unchanged and can reveal language clues.</li>
+              <li><b>Known-plaintext:</b> Known text can help identify the rail pattern.</li>
+              <li><b>Pattern analysis:</b> Ciphertext length and character positions provide clues.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">04</span>
+            <h3>Countermeasures</h3>
+            <ul>
+              <li>Do not use Rail Fence alone for sensitive information.</li>
+              <li>Use modern authenticated encryption such as AES-GCM.</li>
+              <li>Protect keys and use secure key management.</li>
+              <li>Use integrity checks and authentication in modern systems.</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <span class="study-number">05</span>
+            <h3>Real-Life Applications</h3>
+            <ul>
+              <li>Historical demonstrations of transposition ciphers.</li>
+              <li>Learning classical cryptography.</li>
+              <li>Teaching permutation and rearrangement concepts.</li>
+              <li>Academic encryption and decryption projects.</li>
+            </ul>
+            <p class="study-note">Rail Fence is mainly educational and historical, not suitable for modern secure communication.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>◆ INFOSEC LAB</strong>
+      <span>Classical Cryptography Project</span>
+      <span>Developed by: <b>Abubakar</b></span>
+      <span>Roll No: <b>25021598-112</b></span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
